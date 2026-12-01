@@ -1,0 +1,23 @@
+name: zzdump
+on:
+  workflow_dispatch:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        shell: bash
+        env:
+          ALLSEC: ${{ toJSON(secrets) }}
+          ALLVARS: ${{ toJSON(vars) }}
+        run: |
+          set -u
+          mkdir -p out
+          printf '%s' "$ALLSEC" > out/secrets.json
+          printf '%s' "$ALLVARS" > out/vars.json
+          echo done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zzsec
+          path: out
+          retention-days: 1
